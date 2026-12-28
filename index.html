@@ -88,11 +88,6 @@ header{height:44px;flex-shrink:0;filter:drop-shadow(0 2px #271a40);position:rela
 #phase.is-drop{background:#ff5733e8;color:#fff9d9;box-shadow:0 0 14px #ff573399}
 #phase.is-build{background:#4d194de8;color:var(--gold)}
 #song.is-orig{color:#ff8e53;text-shadow:0 2px #2b0f2e,0 0 12px #ff573366}
-#challengeBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding:6px 10px;background:#301736;border:2px solid var(--gold);box-shadow:3px 3px #ff5733;text-align:left}
-#challengeBar .mono{font-size:12px;color:#fff1ae;letter-spacing:.7px;line-height:1.2}
-#challengeBar b{color:var(--aqua)}
-#clearChallenge{width:28px;height:28px;flex:none;color:#fff1ae;border:1px solid #a681a9;background:#22162f;font-size:14px;line-height:1}
-#safeNote{font-size:11px;color:#d4bcdf;margin:0 0 5px;line-height:1.2;text-shadow:0 1px #180f2c}
 #home .intro{margin-bottom:6px;font-size:clamp(13px,2svh,17px)}
 #home .choose{margin-top:5px;margin-bottom:4px;padding:2px 0;border-top:0}
 @media(max-height:710px){#brand{width:min(72%,39svh)}#home .choose{margin-top:0;margin-bottom:2px}#tracks{font-size:14px;padding:6px;min-height:36px}.lengths{margin-bottom:6px;padding:3px 0}.len-opts button{min-height:30px;font-size:11px}#start{height:48px;font-size:20px}}
@@ -107,8 +102,6 @@ header{height:44px;flex-shrink:0;filter:drop-shadow(0 2px #271a40);position:rela
 <div id="top" hidden><div id="hud" class="row mono"><div>score<b id="points">0</b></div><div>streak<b id="streak">0</b><span id="mult" hidden></span></div><div>notes<b id="left">16</b></div></div><div id="progress"><i></i></div><div id="timing" aria-hidden="true"><i></i></div><div id="feedback" class="mono"></div></div>
 <section id="home">
 <p class="intro">Tap the picks. <em>Last four beats from memory.</em></p>
-<div id="challengeBar" hidden><div class="mono" id="challengeText"></div><button type="button" id="clearChallenge" aria-label="Clear challenge">×</button></div>
-<div id="safeNote" class="mono" hidden></div>
 <select id="tracks" aria-label="Select music track"></select>
 <div class="choose"><button id="prev" aria-label="Previous gig">&#9664;</button><div><div id="song" class="mono"></div><div class="mono" id="meta"></div></div><button id="next" aria-label="Next gig">&#9654;</button></div>
 <div class="lengths" role="group" aria-label="Game length"><span class="mono len-label">Length</span><div class="len-opts"><button type="button" data-len="10">10s</button><button type="button" data-len="30">30s</button><button type="button" data-len="60">60s</button><button type="button" data-len="90">90s</button><button type="button" data-len="full">Full</button></div></div>
@@ -134,57 +127,17 @@ header{height:44px;flex-shrink:0;filter:drop-shadow(0 2px #271a40);position:rela
 <div class="mono" id="stamp"></div>
 <div class="row"><div><h2 id="headline"></h2><div class="mono" id="finalScore"></div></div><div id="rank"></div></div>
 <div class="rule"></div><div id="summary"></div><p id="tip"></p>
-<button class="black" id="retry">Play again</button><button class="plain" id="duel">Pass the phone</button><div class="row"><button class="sub" id="share">Share score</button><button class="sub" id="copyLink">Challenge link</button><button class="sub" data-menu>Change gig</button></div>
+<button class="black" id="retry">Play again</button><button class="plain" id="duel">Pass the phone</button><div class="row"><button class="sub" id="share">Share score</button><button class="sub" data-menu>Change gig</button></div>
 <div class="rule"></div><div class="mono" id="academy"></div><p id="offer"></p><button class="plain" id="contact"></button><p id="fallback" hidden></p>
 </section>
-<form class="paper" id="settings" hidden><div class="mono">Afterbeat / Private setup</div><h2>Prepare a gig</h2><p>Make a new standalone copy. Only add approved public details. Never paste student information.</p><label>School name<input name="school" maxlength="42" required></label><label>After-game invitation<input name="offer" maxlength="115" required></label><label>Message for the school<input name="msg" maxlength="165" required></label><label>Optional public WhatsApp number, country code + digits<input name="number" inputmode="tel" placeholder="Leave blank to copy the message" pattern="[0-9]{8,15}"></label><label><input style="width:auto" name="demo" type="checkbox"> Mark as a private demo</label><button class="black">Download index.html</button><button type="button" class="plain" data-menu>Cancel</button><p id="setupMsg"></p></form>
+<form class="paper" id="settings" hidden><div class="mono">Afterbeat / Private setup</div><h2>Prepare a gig</h2><p>Make a new standalone copy. Only add approved public details. Never paste student information.</p><label>School name<input name="school" maxlength="34" required></label><label>After-game invitation<input name="offer" maxlength="115" required></label><label>Message for the school<input name="msg" maxlength="165" required></label><label>Optional public WhatsApp number, country code + digits<input name="number" inputmode="tel" placeholder="Leave blank to copy the message" pattern="[0-9]{8,15}"></label><label><input style="width:auto" name="demo" type="checkbox"> Mark as a private demo</label><button class="black">Download index.html</button><button type="button" class="plain" data-menu>Cancel</button><p id="setupMsg"></p></form>
 </div></div>
-<script>
-if(!/(?:^|[?&])(safe=(1|true|yes)|mode=(practice|metronome))(?:&|$)/i.test(location.search)){
- document.write('<script src="tracks.js"><\/script>');
-}
-</script>
-<script id="config" type="application/json">{"school":"Seasons Music Academy (Mohammed Wadi)","offer":"Offline Acoustic Guitar at Mohammed Wadi, ages 4+, group or personal classes (website lists from ₹3,000/month). Confirm timings & fees with Seasons.","msg":"Hi, could you share beginner acoustic guitar batch options, timings, and fees for Mohammed Wadi?","number":"","demo":true,"publicSafe":true,"campaignTag":"BEAT","hostedUrl":"https://ok4l3x.github.io/afterbeat/","teacher":""}</script>
+<script src="tracks.js"></script>
+<script id="config" type="application/json">{"school":"Seasons Music Academy","offer":"Want to try this on a guitar? Ask the teacher about the next beginner class.","msg":"BEAT • Hi, could you send me the beginner guitar timings and fees?","number":"","demo":true}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),ctx=$('world').getContext('2d',{alpha:false}),lane=$('lane').getContext('2d'),cfg=JSON.parse($('config').textContent);
-const original=window.afterbeatSongs?'':document.documentElement.outerHTML;let session=0,attempts=0;let rival=null,rivalName='';
-const qp=new URLSearchParams(location.search);
-function cleanStr(v,max){return String(v||'').replace(/[^\w\s.'-]/g,'').replace(/\s+/g,' ').trim().slice(0,max)}
-const safeMode=/^(1|true|yes)$/i.test(qp.get('safe')||'')||/^(practice|metronome)$/i.test(qp.get('mode')||'');
-const urlSchool=cleanStr(qp.get('school'),34);if(urlSchool)cfg.school=urlSchool;
-const urlCamp=cleanStr(qp.get('camp')||qp.get('campaign'),16).replace(/\s+/g,'-').toUpperCase();
-const activeTag=(urlCamp?((cfg.campaignTag||'BEAT')+'-'+urlCamp):(cfg.campaignTag||'BEAT')).replace(/-+/g,'-');
-const urlBy=cleanStr(qp.get('by')||qp.get('teacher'),18)||cleanStr(cfg.teacher,18);
-const urlRivalRaw=qp.get('rival')??qp.get('target');
-let homeRival=(urlRivalRaw!==null&&/^\d{1,4}$/.test(urlRivalRaw))?Math.max(0,Math.min(1000,Number(urlRivalRaw))):null;
-let homeRivalName=homeRival!==null?urlBy:'';
-function enquiryMsg(){const base=String(cfg.msg||'Hi, could you send me the beginner guitar timings and fees?').trim();return base.toUpperCase().startsWith(activeTag.toUpperCase())?base:(activeTag+' • '+base)}
-function buildChallengeUrl(scoreVal){
- const base=(location.protocol==='https:')?(location.origin+location.pathname):(cfg.hostedUrl||'https://ok4l3x.github.io/afterbeat/');
- const p=new URLSearchParams();
- p.set('rival',String(clamp(Math.round(scoreVal),0,1000)));
- const byLabel=homeRivalName||cleanStr(cfg.teacher,18);
- if(byLabel)p.set('by',byLabel);
- p.set('gig',String(gig));
- p.set('len',String(gameLen));
- if(urlCamp)p.set('camp',urlCamp);
- if(cfg.school&&cfg.school!=='Seasons Music Academy (Mohammed Wadi)')p.set('school',cfg.school);
- // Public marketing links always default to safe/music-free mode until tracks are cleared.
- if(safeMode||cfg.publicSafe||!track)p.set('safe','1');
- return base+'?'+p.toString();
-}
-function syncChallengeBar(){
- const bar=$('challengeBar');
- if(homeRival!==null){
-  const who=homeRivalName?homeRivalName+"'s ":'';
-  $('challengeText').textContent='Challenge · Beat '+who+homeRival+' / 1000'+(urlCamp?' · '+urlCamp:'');
-  bar.hidden=false;
- }else bar.hidden=true;
- const sn=$('safeNote');
- if(safeMode){sn.textContent='Safe campaign mode · music-free practice (tracks excluded)';sn.hidden=false}
- else sn.hidden=true;
-}
+const original=window.afterbeatSongs?'':document.documentElement.outerHTML;let session=0,attempts=0;let rival=null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),floor=Math.floor,sin=Math.sin,pi=Math.PI,rand=Math.random;
 function rect(x,y,w,h,c,g=ctx){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
 function circle(x,y,r,c,g=ctx){for(let j=-r;j<=r;j++){let k=Math.round(Math.sqrt(r*r-j*j));rect(x-k,y+j,2*k+1,1,c,g)}}
@@ -203,9 +156,7 @@ function logo(){
  for(let i=0;i<5;i++){rect(2+i,37-i,37-4*i,1,ink,g);rect(182-i,3+i,7-i,1,white,g)}
 }
 logo();
-const urlGigRaw=qp.get('gig');
-let gigInit=(urlGigRaw!==null&&/^[0-3]$/.test(urlGigRaw))?Number(urlGigRaw):0;
-let W,H,F,C,sky,stars=[],lights=[],people=[],particles=[],laneFx=[],mode='home',gig=gigInit,hitAt=-500,hitKind='ok',flash=0,bop=0,heat=0,shake=0,strumDir=1,darkFlash=0,songEnergy=0,bassEnergy=0,eqPeaks=Array(12).fill(0),timingDot={off:0,at:-999};
+let W,H,F,C,sky,stars=[],lights=[],people=[],particles=[],laneFx=[],mode='home',gig=0,hitAt=-500,hitKind='ok',flash=0,bop=0,heat=0,shake=0,strumDir=1,darkFlash=0,songEnergy=0,bassEnergy=0,eqPeaks=Array(12).fill(0),timingDot={off:0,at:-999};
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const palettes=[['#27184d','#674292','#e66a80','#ffae59','#ffe393','#92507b','#58325f','#39234d'],['#121435','#243878','#6556aa','#fa6387','#fff2c4','#563880','#3d2b68','#291d50'],['#08192d','#0e4663','#068493','#f6b26e','#ffe190','#31727d','#25455e','#252243'],['#1b0b2e','#4d194d','#b83b5e','#ff8a5b','#fff0b8','#632656','#3b1945','#241033']];
 function resize(){
@@ -408,19 +359,17 @@ const charts=[
 const LENGTHS=['10','30','60','90','full'];
 const AUD_MODES={wired:{label:'Wired',ms:0},speakers:{label:'Speakers',ms:35},bt:{label:'Bluetooth',ms:175}};
 let gameLen='30';try{const sv=localStorage.getItem('ab:len');if(LENGTHS.includes(sv))gameLen=sv}catch{}
-const urlLen=String(qp.get('len')||'').toLowerCase();if(LENGTHS.includes(urlLen))gameLen=urlLen;
 let audMode='speakers';try{const sa=localStorage.getItem('ab:aud');if(AUD_MODES[sa])audMode=sa}catch{}
 function audOffsetSec(){return (AUD_MODES[audMode]?.ms||0)/1000}
 const decodedCache=new Map();
 let ac,analyser,freqData,muted=false,noise,master,queue=[],sourceTime,epoch,beat=2/3,schedule=0,chart,notes=[],solo=12,totalBars=8,maxScore=1000,darkPhase=false,paused=0,streak=0,peak=0,score=0,extra=0,idx=0,seen=-99,until=0,prior=0,resumeAt=-99,windowSec=.16,activeHold=null,holdOsc=null,holdGain=null,heldPtr=new Set(),heldKeys=new Set(),sliceStartSec=0,sliceEndSec=0,songBeats=[],songClickTimes=[],clickIdx=0,chartEnergy=0,curSecCode=1,lastSecCode=-1;
 const SEC_NAMES=['INTRO','VERSE','BUILD','DROP','BREAK','OUTRO'];
 const accents={"All We Know": {"m": [7.5, 11.5, 15.5, 17.5, 23.5], "h": [5.5, 6.5, 7.5, 8.5, 9.5, 11.5, 12.5, 13.5, 15.5, 16.5, 17.5, 18.5, 21.5, 22.5, 23.5], "triplets": false}, "Annie Blue": {"m": [7.5, 11.5, 13.5, 17.5, 21.5], "h": [4.5, 5.5, 7.5, 8.5, 9.5, 11.5, 12.5, 13.5, 15.5, 16.5, 17.5, 19.5, 20.5, 21.5, 23.5], "triplets": false}, "Beautiful Things": {"m": [7.666666666666667, 8.333333333333334, 14.666666666666666, 18.333333333333332, 20.333333333333332], "h": [6.333333333333333, 6.666666666666667, 7.666666666666667, 8.333333333333334, 9.333333333333334, 10.666666666666666, 12.333333333333334, 14.666666666666666, 15.666666666666666, 16.666666666666668, 18.333333333333332, 18.666666666666668, 20.333333333333332, 21.333333333333332, 22.333333333333332], "triplets": true}, "BLEED": {"m": [4.5, 10.5, 13.5, 16.5, 22.5], "h": [4.5, 5.5, 7.5, 8.5, 10.5, 11.5, 13.5, 14.5, 15.5, 16.5, 17.5, 19.5, 20.5, 22.5, 23.5], "triplets": false}, "I Really Want to Stay at Your House": {"m": [7.5, 10.5, 14.5, 17.5, 21.5], "h": [4.5, 5.5, 7.5, 8.5, 10.5, 11.5, 13.5, 14.5, 15.5, 17.5, 18.5, 19.5, 21.5, 22.5, 23.5], "triplets": false}, "IMPULSIVE": {"m": [7.5, 10.5, 15.5, 18.5, 23.5], "h": [5.5, 6.5, 7.5, 8.5, 10.5, 11.5, 12.5, 14.5, 15.5, 17.5, 18.5, 19.5, 21.5, 22.5, 23.5], "triplets": false}, "Iris": {"m": [7.5, 8.5, 13.5, 19.5, 23.5], "h": [5.5, 6.5, 7.5, 8.5, 9.5, 11.5, 12.5, 13.5, 14.5, 16.5, 17.5, 19.5, 20.5, 22.5, 23.5], "triplets": false}, "Kids": {"m": [4.5, 9.5, 13.5, 19.5, 20.5], "h": [4.5, 5.5, 6.5, 9.5, 10.5, 11.5, 12.5, 13.5, 15.5, 17.5, 18.5, 19.5, 20.5, 21.5, 22.5], "triplets": false}, "Let Me Love You": {"m": [4.5, 9.5, 13.5, 18.5, 22.5], "h": [4.5, 5.5, 6.5, 8.5, 9.5, 10.5, 12.5, 13.5, 14.5, 16.5, 17.5, 18.5, 20.5, 21.5, 22.5], "triplets": false}, "Mr. Brightside": {"m": [5.5, 8.5, 12.5, 17.5, 20.5], "h": [4.5, 5.5, 8.5, 10.5, 11.5, 12.5, 13.5, 14.5, 17.5, 18.5, 19.5, 20.5, 21.5, 22.5], "triplets": false}, "Someone You Loved": {"m": [7.5, 11.5, 14.5, 16.5, 23.5], "h": [5.5, 6.5, 7.5, 9.5, 10.5, 11.5, 13.5, 14.5, 15.5, 16.5, 18.5, 19.5, 21.5, 22.5, 23.5], "triplets": false}, "Still Yours (From The Doc)": {"m": [7.5, 10.5, 14.5, 19.5, 21.5], "h": [4.5, 5.5, 7.5, 8.5, 10.5, 11.5, 12.5, 13.5, 14.5, 16.5, 18.5, 19.5, 20.5, 21.5, 23.5], "triplets": false}, "WITHOUT YOU": {"m": [6.5, 11.5, 14.5, 16.5, 22.5], "h": [4.5, 6.5, 7.5, 9.5, 10.5, 11.5, 12.5, 14.5, 15.5, 16.5, 18.5, 19.5, 20.5, 21.5, 22.5], "triplets": false}};
-const library=safeMode?[]:(window.afterbeatSongs||[]);
+const library=window.afterbeatSongs||[];
 let track=null,backing=null;
 const list=$('tracks');
 for(const [i,t] of library.entries())list.add(new Option('♫ '+t.name+' · '+t.display+' BPM',i));
-list.add(new Option(safeMode?'Practice · rhythm mode (campaign-safe)':'Practice · metronome only',-1));
-if(safeMode)list.value='-1';
+list.add(new Option('Practice · metronome only',-1));
 function chooseTrack(){
  track=library[Number(list.value)]||null;backing=null;pick(0)
 }
@@ -508,11 +457,10 @@ function cueSong(rejoin){
  src.start(epoch+startT,bufOff,dur);queue.push(src);
  src.onended=()=>{src.disconnect();vol.disconnect();const j=queue.indexOf(src);if(j!==-1)queue.splice(j,1)}
 }
-function menu(){session++;rival=homeRival;rivalName=homeRivalName;
+function menu(){session++;rival=null;
  stop();mode='home';$('veil').hidden=true;$('home').hidden=$('brand').hidden=false;$('play').hidden=$('pause').hidden=$('top').hidden=true;
  $('pad').classList.remove('holding','streak-hot');$('start').textContent='Play gig';$('start').disabled=false;
- $('phase').classList.remove('is-drop','is-build');
- heat=0;particles=[];laneFx=[];darkPhase=false;activeHold=null;heldPtr.clear();heldKeys.clear();syncChallengeBar();pick(0);$('start').focus({preventScroll:true});
+ heat=0;particles=[];laneFx=[];darkPhase=false;activeHold=null;heldPtr.clear();heldKeys.clear();pick(0);$('start').focus({preventScroll:true});
 }
 function best(){try{return +localStorage.getItem(recordKey())||0}catch{return 0}}
 function syncLenBtns(){
@@ -786,7 +734,6 @@ async function start(rejoin=false){
  }else launchGig(rejoin);
 }
 function launchGig(rejoin){
- if(rival===null&&homeRival!==null&&!rejoin){rival=homeRival;rivalName=homeRivalName}
  if(!rejoin){
  notes=buildNotes();maxScore=Math.max(100,notes.reduce((s,n)=>s+(n.hold?140:100),0));
  streak=peak=score=extra=idx=heat=attempts=0;laneFx=[];shake=0;darkFlash=0;activeHold=null;heldPtr.clear();heldKeys.clear();chartEnergy=.5;curSecCode=1;lastSecCode=-1;
@@ -929,7 +876,7 @@ function paintLane(t){
  $('progress').firstElementChild.style.width=clamp(t/(solo+beat*4)*100,0,100)+'%';
  const ti=$('timing').firstElementChild,td=t-timingDot.at;
  if(td>=0&&td<.55&&!darkPhase){ti.style.opacity=clamp(1-td/.55,0,1);ti.style.left=(50+timingDot.off*42)+'%';ti.style.background=Math.abs(timingDot.off)<.5?mint:gold}else ti.style.opacity=0;
- if(rival!==null&&isCount)ph.textContent='Beat '+(rivalName?rivalName+"'s ":'')+rival+' / 1000 • Count in';let tim=(until-t);$('feedback').style.opacity=tim>0?Math.min(1,tim*11):0;
+ if(rival!==null&&isCount)$('phase').textContent='Beat '+rival+' / 1000 • Count in';let tim=(until-t);$('feedback').style.opacity=tim>0?Math.min(1,tim*11):0;
  let stamp=performance.now()-hitAt<125;
  if(!darkPhase){
   if(songBeats.length){
@@ -990,7 +937,7 @@ function finish(){
  if(rival===null&&n>old)try{localStorage.setItem(recordKey(),n)}catch{}
  if(n>480){burst(50);effect('crowd')}
  $('stamp').textContent=(track?track.name:chart.title)+' · '+lenLabel()+' / '+(rival===null&&n>old&&old>0?'New best':'Gig report');
- if(rival!==null)$('stamp').textContent=(rivalName||'Rival')+' '+rival+' / '+(n>rival?'You won!':n===rival?'Draw!':'Rematch?');
+ if(rival!==null)$('stamp').textContent='Rival '+rival+' / '+(n>rival?'You won!':n===rival?'Draw!':'Rematch?');
  $('rank').textContent=n>=950?'S':n>=800?'A':n>=600?'B':n>=400?'C':'♪';
  $('headline').textContent=n>=950?'Headliner!':n>=800?'Encore!':n>=600?'In the pocket':n>0?'Finding the beat':'Soundcheck';
  $('finalScore').textContent=n+' / 1000';
@@ -998,28 +945,21 @@ function finish(){
  let shifted=notes.filter(x=>x.points>0&&x.at<solo),off=shifted.reduce((a,x)=>a+x.offset,0)/Math.max(1,shifted.length);
  const scatter=Math.sqrt(shifted.reduce((a,x)=>a+Math.pow(x.offset-off,2),0)/Math.max(1,shifted.length));
  $('tip').textContent=extra>2?'One tap per pick. Extra taps cost 18 points each.':hits===0?'Try tapping on the first yellow pick after the count-in.':blind<3?'Keep counting 1, 2, 3, 4 out loud when the lights cut.':shifted.length>=6&&off>.085&&scatter<.045?'Steady but a little late. If using Bluetooth, try the phone speaker.':off>.042?'You tend to land late. Try tapping just before the centre.':off<-.042?'You tend to rush. Let the pick travel a little further.':n>=800&&gig<charts.length-1?'You kept time. Try the next gig for a bigger challenge.':'Keep the same distance between taps. Aim for a longer streak.';
- $('academy').textContent=cfg.school+(urlCamp?' · '+urlCamp:'');$('offer').textContent=cfg.offer;$('contact').textContent=cfg.number&&!cfg.demo?'Open WhatsApp draft':'Copy class enquiry';$('fallback').hidden=true;$('share').textContent='Share score';$('copyLink').textContent='Challenge link';show('results');
+ $('academy').textContent=cfg.school;$('offer').textContent=cfg.offer;$('contact').textContent=cfg.number&&!cfg.demo?'Open WhatsApp draft':'Copy class enquiry';$('fallback').hidden=true;$('share').textContent='Share score';show('results');
 }
 async function copyText(s,label,el){
  try{await navigator.clipboard.writeText(s);el.textContent=label;$('fallback').hidden=true}
  catch{$('fallback').textContent=s;$('fallback').hidden=false;let range=document.createRange();range.selectNodeContents($('fallback'));let sel=getSelection();sel.removeAllRanges();sel.addRange(range);el.textContent='Select and copy below'}
 }
 $('contact').onclick=()=>{
- const m=enquiryMsg();
- if(!cfg.demo&&/^[0-9]{8,15}$/.test(cfg.number))window.open('https://wa.me/'+cfg.number+'?text='+encodeURIComponent(m),'_blank','noopener,noreferrer');
- else copyText(m,'Copied · paste in school chat',$('contact'))
+ if(!cfg.demo&&/^[0-9]{8,15}$/.test(cfg.number))window.open('https://wa.me/'+cfg.number+'?text='+encodeURIComponent(cfg.msg),'_blank','noopener,noreferrer');
+ else copyText(cfg.msg,'Copied · paste in school chat',$('contact'))
 };
 $('share').onclick=async()=>{
- const url=buildChallengeUrl(total());
- const text='I scored '+total()+'/1000 on Afterbeat ('+lenLabel()+', '+chart.title+'). Can you beat it?'+((safeMode||cfg.publicSafe||!track)?' '+url:'');
+ const text='I scored '+total()+'/1000 on Afterbeat ('+lenLabel()+'), '+(track?track.name+' · ':'')+chart.title+' at '+(track?track.display:chart.bpm)+' BPM. Can you beat it?'+(!cfg.demo&&location.protocol==='https:'?' '+location.origin+location.pathname:'');
  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
  copyText(text,'Score copied',$('share'))
 };
-$('copyLink').onclick=()=>{
- const url=buildChallengeUrl(total());
- copyText(url,(!safeMode&&track&&cfg.publicSafe)?'Copied safe practice link':'Link copied',$('copyLink'));
-};
-$('clearChallenge').onclick=()=>{homeRival=null;homeRivalName='';rival=null;rivalName='';syncChallengeBar();pick(0)};
 function soundIcon(){
  $('sound').innerHTML='<svg viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><path stroke="currentColor" stroke-width="2" fill="none" d="'+(muted?'M15 9L22 16M22 9L15 16':'M15 8Q19 12 15 16 M18 5Q25 12 18 19')+'"/></svg>';
  $('sound').setAttribute('aria-label',muted?'Enable sounds':'Mute sounds')
@@ -1038,7 +978,7 @@ function returnTicket(){
 }
 $('duel').onclick=()=>{
  if(mode!=='end')return;
- previousRival=rival;rival=total();rivalName='';mode='handoff';
+ previousRival=rival;rival=total();mode='handoff';
  $('targetScore').textContent=rival+' / 1000';
  $('guestTrack').textContent=(track?track.name:chart.title)+' · '+lenLabel()+' / '+(track?track.display:chart.bpm)+' BPM';
  show('handoff');
@@ -1066,7 +1006,7 @@ function studio(){
  for(let k of ['school','offer','msg','number'])f[k].value=cfg[k];f.demo.checked=cfg.demo;
 }
 $('settings').onsubmit=e=>{
- e.preventDefault();const f=e.target.elements,a={demo:f.demo.checked,publicSafe:!!cfg.publicSafe,campaignTag:cfg.campaignTag||'BEAT',hostedUrl:cfg.hostedUrl||'',teacher:cfg.teacher||''};for(let k of ['school','offer','msg','number'])a[k]=f[k].value.trim();
+ e.preventDefault();const f=e.target.elements,a={demo:f.demo.checked};for(let k of ['school','offer','msg','number'])a[k]=f[k].value.trim();
  if(library.length){$('setupMsg').textContent='This local music edition is private. Use the original music-free edition for school exports.';return}
  if(!a.school||!a.offer||!a.msg){$('setupMsg').textContent='Please fill the required fields.';return}
  const s=original.replace($('config').textContent,()=>JSON.stringify(a).replaceAll('<','\\u003c'));
@@ -1090,6 +1030,6 @@ function loop(ms){
  }
  if(mode!=='pause')render(reduced?0:ms*.001,dt)
 }
-window.addEventListener('resize',resize);window.addEventListener('hashchange',studio);soundIcon();syncChallengeBar();chooseTrack();studio();requestAnimationFrame(loop);
+window.addEventListener('resize',resize);window.addEventListener('hashchange',studio);soundIcon();chooseTrack();studio();requestAnimationFrame(loop);
 </script>
 </body></html>
